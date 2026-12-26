@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 03 · GLPI | BBytes Enterprise IT Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e40;background:#f2f6f7;font:16px/1.5 system-ui,sans-serif}
+header{background:#102e41;color:white;border-top:6px solid #28cfac}.wrap,main{max-width:1220px;margin:auto;padding:32px clamp(16px,4vw,48px)}
+p{margin:0}.brand{font-size:.82rem;text-transform:uppercase;letter-spacing:.13em;color:#77ead4;font-weight:700}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;letter-spacing:-.03em;margin:15px 0 10px}
+.meta{color:#d2e2e8;margin:0 0 22px}nav{display:flex;flex-wrap:wrap;gap:8px}a{text-decoration:none;color:#056754}
+nav a{border:1px solid #506e7b;padding:7px 12px;color:#f5fcfc;font-size:.86rem;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:#21526a}
+main{padding-top:24px}.intro{color:#355364;font-size:.96rem}
+section{padding:30px 0 14px}h2{font-size:clamp(1.13rem,2.4vw,1.52rem);letter-spacing:-.025em;margin:0}i{font-style:normal;color:#087864;font-weight:600;margin-right:8px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+.row a{font-size:.83rem;font-weight:600;white-space:nowrap}.row a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pic{border:1px solid #d5dfe2;background:white;border-radius:10px;overflow:hidden;color:inherit;display:block}
+.pic:hover,.pic:focus-visible{border-color:#087864;box-shadow:0 3px 15px #132f4214}
+img{display:block;width:100%;height:auto}.pic div{padding:14px 16px 16px}
+small{font-size:.82rem;color:#48616e;font-variant-numeric:tabular-nums}b{color:#056754;padding-right:10px}
+h3{margin:7px 0;font-size:1.01rem;font-weight:640;line-height:1.35}.pic span{font-size:.8rem;color:#526b77;overflow-wrap:anywhere}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.grid{grid-template-columns:1fr}.row{align-items:flex-start}.row a{font-size:.73rem}}
+</style></head>
+<body id="topo"><header><div class="wrap"><p class="brand">BBytes Enterprise IT Lab &nbsp; / &nbsp; Aula 03</p>
+<h1>Help Desk com GLPI</h1><p class="meta">30 capturas de ecrã &nbsp; · &nbsp; 23, 25 e 26 de dezembro de 2026</p>
+<nav aria-label="Etapas da aula"><a href="#preparacao">01 &nbsp;Preparação do servidor</a><a href="#instalacao">02 &nbsp;Instalação do GLPI</a><a href="#apache">03 &nbsp;Configuração do Apache</a><a href="#acesso-inventario">04 &nbsp;Acesso e inventário</a><a href="#internet">05 &nbsp;Falha de acesso à Internet</a><a href="#impressao">06 &nbsp;Problema de impressão</a></nav></div></header>
+<main><p class="intro">Seleciona uma captura para a abrir no tamanho original. Por baixo de cada imagem encontras a hora de envio em Lisboa e o nome original do ficheiro.</p><section id="preparacao"><div class="row"><h2><i>01</i> Preparação do servidor</h2><a href="#topo">Voltar ao início ↑</a></div>
+<div class="grid"><a class="pic" href="01-preparacao/01-servicos-e-virtualhosts.png" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/01-servicos-e-virtualhosts.png" alt="Serviços e sites ativos no Apache"><div><small><b>01</b> 23 dez · 16h12</small>
+<h3>Serviços e sites ativos no Apache</h3><span>image(3).png</span></div></a><a class="pic" href="01-preparacao/02-virtualbox-ubuntu.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/02-virtualbox-ubuntu.webp" alt="Configuração da máquina virtual Ubuntu"><div><small><b>02</b> 23 dez · 17h05</small>
+<h3>Configuração da máquina virtual Ubuntu</h3><span>image(20261223-170531).webp</span></div></a><a class="pic" href="01-preparacao/03-snapshot-pre-lamp.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/03-snapshot-pre-lamp.webp" alt="Snapshot PRE-LAMP no VirtualBox"><div><small><b>03</b> 23 dez · 17h06</small>
+<h3>Snapshot PRE-LAMP no VirtualBox</h3><span>image(20261223-170629).webp</span></div></a><a class="pic" href="01-preparacao/04-snapshot-pre-glpi.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/04-snapshot-pre-glpi.webp" alt="Criação do snapshot PRE-GLPI"><div><small><b>04</b> 23 dez · 17h14</small>
+<h3>Criação do snapshot PRE-GLPI</h3><span>image(20261223-171431).webp</span></div></a><a class="pic" href="01-preparacao/05-modulos-php.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/05-modulos-php.webp" alt="Módulos disponíveis no PHP"><div><small><b>05</b> 23 dez · 17h25</small>
+<h3>Módulos disponíveis no PHP</h3><span>image(20261223-172519).webp</span></div></a><a class="pic" href="01-preparacao/06-php-fpm-e-apache.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/06-php-fpm-e-apache.webp" alt="Verificação do PHP-FPM, Apache e MariaDB"><div><small><b>06</b> 25 dez · 12h12</small>
+<h3>Verificação do PHP-FPM, Apache e MariaDB</h3><span>image(20261225-121206).webp</span></div></a><a class="pic" href="01-preparacao/07-rewrite-e-http-200.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="01-preparacao/07-rewrite-e-http-200.webp" alt="Ativação do rewrite e resposta HTTP 200 do portal"><div><small><b>07</b> 25 dez · 12h20</small>
+<h3>Ativação do rewrite e resposta HTTP 200 do portal</h3><span>image(20261225-122021).webp</span></div></a></div></section><section id="instalacao"><div class="row"><h2><i>02</i> Instalação do GLPI</h2><a href="#topo">Voltar ao início ↑</a></div>
+<div class="grid"><a class="pic" href="02-instalacao/08-curl-sem-url.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="02-instalacao/08-curl-sem-url.webp" alt="O curl não reconhece o endereço"><div><small><b>08</b> 25 dez · 12h27</small>
+<h3>O curl não reconhece o endereço</h3><span>image(20261225-122706).webp</span></div></a><a class="pic" href="02-instalacao/09-erro-http-404.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="02-instalacao/09-erro-http-404.webp" alt="A ligação de descarga devolve o erro 404"><div><small><b>09</b> 25 dez · 12h29</small>
+<h3>A ligação de descarga devolve o erro 404</h3><span>image(20261225-122924).webp</span></div></a><a class="pic" href="02-instalacao/10-glpi-12-0-3.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="02-instalacao/10-glpi-12-0-3.webp" alt="Transferência do GLPI 12.0.3 concluída"><div><small><b>10</b> 25 dez · 12h55</small>
+<h3>Transferência do GLPI 12.0.3 concluída</h3><span>image(20261225-125508).webp</span></div></a><a class="pic" href="02-instalacao/11-ficheiros-extraidos.png" target="_blank" rel="noopener">
+<img width="1366" height="768" src="02-instalacao/11-ficheiros-extraidos.png" alt="Ficheiros extraídos do pacote do GLPI"><div><small><b>11</b> 25 dez · 13h01</small>
+<h3>Ficheiros extraídos do pacote do GLPI</h3><span>image(4).png</span></div></a><a class="pic" href="02-instalacao/12-permissoes-config-files.png" target="_blank" rel="noopener">
+<img width="1366" height="768" src="02-instalacao/12-permissoes-config-files.png" alt="Erro ao atribuir permissões a config e files"><div><small><b>12</b> 25 dez · 13h13</small>
+<h3>Erro ao atribuir permissões a config e files</h3><span>image(5).png</span></div></a><a class="pic" href="02-instalacao/13-diretorios-glpi.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="02-instalacao/13-diretorios-glpi.webp" alt="Estrutura de pastas em /var/www/glpi"><div><small><b>13</b> 25 dez · 13h18</small>
+<h3>Estrutura de pastas em /var/www/glpi</h3><span>image(20261225-131819).webp</span></div></a></div></section><section id="apache"><div class="row"><h2><i>03</i> Configuração do Apache</h2><a href="#topo">Voltar ao início ↑</a></div>
+<div class="grid"><a class="pic" href="03-apache/14-site-nao-encontrado.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="03-apache/14-site-nao-encontrado.webp" alt="O Apache não encontra o site do GLPI"><div><small><b>14</b> 25 dez · 13h37</small>
+<h3>O Apache não encontra o site do GLPI</h3><span>image(20261225-133746).webp</span></div></a><a class="pic" href="03-apache/15-blocos-por-fechar.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="03-apache/15-blocos-por-fechar.webp" alt="Blocos VirtualHost e Directory por fechar"><div><small><b>15</b> 25 dez · 13h47</small>
+<h3>Blocos VirtualHost e Directory por fechar</h3><span>image(20261225-134703).webp</span></div></a><a class="pic" href="03-apache/16-erro-directory.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="03-apache/16-erro-directory.webp" alt="Erro no fecho da diretiva Directory"><div><small><b>16</b> 25 dez · 13h49</small>
+<h3>Erro no fecho da diretiva Directory</h3><span>image(20261225-134957).webp</span></div></a><a class="pic" href="03-apache/17-sintaxe-validada.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="03-apache/17-sintaxe-validada.webp" alt="Sintaxe validada e configuração recarregada"><div><small><b>17</b> 25 dez · 13h53</small>
+<h3>Sintaxe validada e configuração recarregada</h3><span>image(20261225-135316).webp</span></div></a></div></section><section id="acesso-inventario"><div class="row"><h2><i>04</i> Acesso e inventário</h2><a href="#topo">Voltar ao início ↑</a></div>
+<div class="grid"><a class="pic" href="04-acesso-inventario/18-inicio-instalador.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="04-acesso-inventario/18-inicio-instalador.webp" alt="Página inicial do instalador do GLPI"><div><small><b>18</b> 25 dez · 14h03</small>
+<h3>Página inicial do instalador do GLPI</h3><span>image(20261225-140300).webp</span></div></a><a class="pic" href="04-acesso-inventario/19-inicio-de-sessao.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="04-acesso-inventario/19-inicio-de-sessao.webp" alt="Início de sessão no GLPI"><div><small><b>19</b> 25 dez · 14h14</small>
+<h3>Início de sessão no GLPI</h3><span>image(20261225-141429).webp</span></div></a><a class="pic" href="04-acesso-inventario/20-painel-glpi.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="04-acesso-inventario/20-painel-glpi.webp" alt="Painel inicial após a autenticação"><div><small><b>20</b> 25 dez · 14h16</small>
+<h3>Painel inicial após a autenticação</h3><span>image(20261225-141656).webp</span></div></a><a class="pic" href="04-acesso-inventario/21-configuracao-inventario.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="04-acesso-inventario/21-configuracao-inventario.webp" alt="Configuração do inventário"><div><small><b>21</b> 25 dez · 14h49</small>
+<h3>Configuração do inventário</h3><span>image(20261225-144958).webp</span></div></a><a class="pic" href="04-acesso-inventario/22-registo-servidor.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="04-acesso-inventario/22-registo-servidor.webp" alt="Formulário de registo do servidor BBYTES-GLPI-SRV01"><div><small><b>22</b> 25 dez · 14h56</small>
+<h3>Formulário de registo do servidor BBYTES-GLPI-SRV01</h3><span>image(20261225-145613).webp</span></div></a></div></section><section id="internet"><div class="row"><h2><i>05</i> Falha de acesso à Internet</h2><a href="#topo">Voltar ao início ↑</a></div>
+<div class="grid"><a class="pic" href="05-internet/23-pedido-internet.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="05-internet/23-pedido-internet.webp" alt="Descrição da falha de acesso à Internet"><div><small><b>23</b> 25 dez · 16h44</small>
+<h3>Descrição da falha de acesso à Internet</h3><span>image(20261225-164451).webp</span></div></a><a class="pic" href="05-internet/24-falha-internet-dns.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="05-internet/24-falha-internet-dns.webp" alt="O servidor interno responde, mas o acesso externo e o DNS falham"><div><small><b>24</b> 25 dez · 17h10</small>
+<h3>O servidor interno responde, mas o acesso externo e o DNS falham</h3><span>image(20261225-171100).webp</span></div></a><a class="pic" href="05-internet/25-recuperacao-dns.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="05-internet/25-recuperacao-dns.webp" alt="Gateway configurado e consulta DNS bem-sucedida"><div><small><b>25</b> 25 dez · 18h01</small>
+<h3>Gateway configurado e consulta DNS bem-sucedida</h3><span>image(20261225-180119).webp</span></div></a></div></section><section id="impressao"><div class="row"><h2><i>06</i> Problema de impressão</h2><a href="#topo">Voltar ao início ↑</a></div>
+<div class="grid"><a class="pic" href="06-impressao/26-spooler-terminal-ubuntu.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="06-impressao/26-spooler-terminal-ubuntu.webp" alt="Tentativa de consultar o Spooler no Ubuntu"><div><small><b>26</b> 26 dez · 14h25</small>
+<h3>Tentativa de consultar o Spooler no Ubuntu</h3><span>image(20261226-142549).webp</span></div></a><a class="pic" href="06-impressao/27-spooler-cmd-windows.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="06-impressao/27-spooler-cmd-windows.webp" alt="Tentativa de consultar o Spooler no CMD do Windows"><div><small><b>27</b> 26 dez · 14h31</small>
+<h3>Tentativa de consultar o Spooler no CMD do Windows</h3><span>image(20261226-143144).webp</span></div></a><a class="pic" href="06-impressao/28-spooler-powershell.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="06-impressao/28-spooler-powershell.webp" alt="Paragem e arranque do Spooler no PowerShell"><div><small><b>28</b> 26 dez · 17h34</small>
+<h3>Paragem e arranque do Spooler no PowerShell</h3><span>image(20261226-173424).webp</span></div></a><a class="pic" href="06-impressao/29-pedido-impressora.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="06-impressao/29-pedido-impressora.webp" alt="Pedido n.º 4 sobre a falha de impressão"><div><small><b>29</b> 26 dez · 17h51</small>
+<h3>Pedido n.º 4 sobre a falha de impressão</h3><span>image(20261226-175130).webp</span></div></a><a class="pic" href="06-impressao/30-intervencao-tecnica.webp" target="_blank" rel="noopener">
+<img width="1366" height="768" src="06-impressao/30-intervencao-tecnica.webp" alt="Diagnóstico e intervenção registados no GLPI"><div><small><b>30</b> 26 dez · 17h53</small>
+<h3>Diagnóstico e intervenção registados no GLPI</h3><span>image(20261226-175343).webp</span></div></a></div></section></main></body></html>
